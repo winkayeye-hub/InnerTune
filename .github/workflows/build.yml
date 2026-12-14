@@ -19,10 +19,31 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Decode google-services.json
-        run: echo ${{ secrets.GOOGLE_SERVICES }} | base64 -d >> app/google-services.json
+        env:
+          GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GOOGLE_SERVICES" ]; then
+            echo "::error::GOOGLE_SERVICES secret is missing"
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES" | base64 --decode > app/google-services.json
+          python3 -m json.tool app/google-services.json > /dev/null
+          if ! grep -q '"project_info"' app/google-services.json; then
+            echo "::error::google-services.json is not a valid Firebase configuration"
+            exit 1
+          fi
 
       - name: Decode Keystore
-        run: echo ${{ secrets.KEYSTORE }} | base64 -d >> app/music-debug.jks
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE" ]; then
+            echo "::error::KEYSTORE secret is missing"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE" | base64 --decode > app/music-debug.jks
 
       - name: set up JDK 17
         uses: actions/setup-java@v4
