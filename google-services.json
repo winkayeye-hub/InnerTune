@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "615734634688",
+    "project_id": "zionhuang-f00c2",
+    "storage_bucket": "zionhuang-f00c2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:615734634688:android:a56ef89acecf5c935d2525",
+        "android_client_info": {
+          "package_name": "com.zionhuang.music"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBUJs812US_NeoZZ5QojYGRafTCFBRF6OI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
