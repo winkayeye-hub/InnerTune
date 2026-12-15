@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "958168646408",
+    "project_id": "romance-9999f",
+    "storage_bucket": "romance-9999f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:958168646408:android:dec98f47d723f0ec63a2bd",
+        "android_client_info": {
+          "package_name": "com.zionhuang.music"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAXKmA60LrUWaqsud0_DZaKbmpFXpF67bY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
