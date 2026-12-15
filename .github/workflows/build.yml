@@ -27,9 +27,23 @@ jobs:
       - name: Decode Keystore
         shell: bash
         run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::KEYSTORE secret is missing or empty"
+            exit 1
+          fi
+          if [ -z "$SIGNING_STORE_PASSWORD" ]; then
+            echo "::error::SIGNING_STORE_PASSWORD secret is missing or empty"
+            exit 1
+          fi
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > app/music-debug.jks
-          test -s app/music-debug.jks
-          keytool -list -keystore app/music-debug.jks -storepass "$SIGNING_STORE_PASSWORD" -alias debug >/dev/null
+          if [ ! -s app/music-debug.jks ]; then
+            echo "::error::KEYSTORE secret did not decode to a non-empty file"
+            exit 1
+          fi
+          if ! keytool -list -keystore app/music-debug.jks -storepass "$SIGNING_STORE_PASSWORD" -alias debug >/dev/null 2>&1; then
+            echo "::error::Decoded keystore is invalid or SIGNING_STORE_PASSWORD is incorrect"
+            exit 1
+          fi
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE }}
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
