@@ -1,0 +1,14 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run InnerTune (FOSS Debug)",
+            "type": "shell",
+            "command": "if [ -z \"$ANDROID_HOME\" ]; then export ANDROID_HOME=\"$HOME/Android/Sdk\"; fi; if [ -z \"$ANDROID_SDK_ROOT\" ]; then export ANDROID_SDK_ROOT=\"$ANDROID_HOME\"; fi; ./gradlew installFossDebug && \"$ANDROID_HOME/platform-tools/adb\" shell am start -n com.zionhuang.music.debug/com.zionhuang.music.MainActivity",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
